@@ -1,0 +1,601 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Asesorías Personalizadas - mindtradeSV</title>
+
+    <style>
+        /* REINICIO DE ESTILOS */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        :root {
+            --gris: #54565A;
+            --beige: #C4A484;
+            --rosa: #E6C2BF;
+            --malva: #BE9E97;
+            --fondo: #F8F5F2;
+            --texto: #292929;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background-color: var(--fondo);
+            color: var(--texto);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* ENCABEZADO */
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 6%;
+            background-color: var(--gris);
+            border-bottom: 2px solid var(--beige);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .logo-box {
+            width: 120px;
+            height: 48px;
+            display: flex;
+            align-items: center;
+        }
+
+        .logo-box a {
+            display: flex;
+            align-items: center;
+            width: 100%;
+            height: 100%;
+        }
+
+        .logo-box img {
+            max-width: 100%;
+            max-height: 100%;
+            width: auto;
+            height: auto;
+            object-fit: contain;
+            display: block;
+        }
+
+        nav {
+            display: flex;
+            align-items: center;
+            gap: 22px;
+            font-size: 0.95rem;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: #FFFFFF;
+            font-weight: 500;
+            transition: color 0.3s ease;
+        }
+
+        nav a:hover {
+            color: var(--beige);
+        }
+
+        .menu-toggle {
+            display: none;
+            background: none;
+            border: none;
+            color: #FFFFFF;
+            font-size: 1.8rem;
+            cursor: pointer;
+            padding: 5px;
+            line-height: 1;
+        }
+
+        /* PORTADA PRINCIPAL */
+        .hero {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 45px;
+            padding: 60px 8%;
+            background-color: var(--beige);
+            border-bottom: 1px solid var(--malva);
+        }
+
+        .hero-left {
+            flex: 1;
+        }
+
+        .hero-left h1 {
+            font-family: Georgia, serif;
+            font-size: clamp(2rem, 3.8vw, 3rem);
+            font-weight: normal;
+            margin-bottom: 18px;
+            line-height: 1.2;
+            color: var(--texto);
+        }
+
+        .hero-left p {
+            font-size: 1rem;
+            color: #2f2f2f;
+            max-width: 490px;
+            margin-bottom: 26px;
+            line-height: 1.7;
+        }
+
+        .btn-service {
+            background-color: var(--gris);
+            color: #FFFFFF;
+            padding: 14px 30px;
+            border-radius: 30px;
+            cursor: pointer;
+            font-size: 0.92rem;
+            font-weight: 500;
+            display: inline-block;
+            text-decoration: none;
+            letter-spacing: 0.5px;
+            transition: background-color 0.3s ease, color 0.3s ease, transform 0.2s ease;
+        }
+
+        .btn-service:hover {
+            background-color: var(--malva);
+            color: var(--texto);
+            transform: translateY(-2px);
+        }
+
+        .hero-img {
+            flex: 1;
+            max-width: 480px;
+            height: 280px;
+            overflow: hidden;
+            border-radius: 16px;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+        }
+
+        .hero-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        /* MODALIDADES DE ACOMPAÑAMIENTO */
+        .services-section {
+            padding: 60px 6%;
+            text-align: center;
+            background-color: var(--fondo);
+        }
+
+        .services-section h2 {
+            font-family: Georgia, serif;
+            font-size: clamp(1.7rem, 3vw, 2.2rem);
+            font-weight: normal;
+            margin-bottom: 35px;
+            color: var(--gris);
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 25px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .service-card {
+            background-color: var(--rosa);
+            padding: 32px 24px;
+            border-radius: 15px;
+            text-align: center;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .service-card:nth-child(2) {
+            background-color: var(--beige);
+        }
+
+        .service-card:nth-child(3) {
+            background-color: var(--malva);
+        }
+
+        .service-card:hover {
+            transform: translateY(-7px);
+            box-shadow: 0 8px 20px rgba(84, 86, 90, 0.18);
+        }
+
+        .circle-icon {
+            width: 72px;
+            height: 72px;
+            background-color: var(--fondo);
+            border-radius: 50%;
+            margin: 0 auto 18px auto;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            border: 2px solid rgba(255, 255, 255, 0.7);
+        }
+
+        .circle-icon img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        .service-card h4 {
+            font-family: Georgia, serif;
+            font-size: 1.25rem;
+            font-weight: normal;
+            margin-bottom: 12px;
+            color: var(--texto);
+        }
+
+        .service-card p {
+            font-size: 0.95rem;
+            line-height: 1.65;
+            color: #2f2f2f;
+        }
+
+        /* BENEFICIOS */
+        .middle-section {
+            background-color: #E8DFDA;
+            padding: 55px 8%;
+            text-align: center;
+        }
+
+        .middle-section h3 {
+            font-family: Georgia, serif;
+            font-size: clamp(1.7rem, 3vw, 2.1rem);
+            font-weight: normal;
+            margin-bottom: 35px;
+            color: var(--texto);
+        }
+
+        .middle-grid {
+            display: flex;
+            justify-content: center;
+            gap: 80px;
+            max-width: 960px;
+            margin: 0 auto;
+        }
+
+        .middle-item {
+            text-align: center;
+            flex: 1;
+            max-width: 350px;
+        }
+
+        .middle-item .circle-icon {
+            width: 76px;
+            height: 76px;
+            background-color: var(--beige);
+        }
+
+        .middle-item:nth-child(2) .circle-icon {
+            background-color: var(--malva);
+        }
+
+        .middle-item p {
+            font-family: Georgia, serif;
+            font-size: 1.08rem;
+            line-height: 1.55;
+            margin-top: 15px;
+            color: var(--texto);
+        }
+
+        /* PIE DE PAGINA */
+        footer {
+            background-color: var(--gris);
+            padding: 28px 6%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 20px;
+            border-top: 2px solid var(--beige);
+        }
+
+        .footer-logo-box {
+            width: 110px;
+            height: 44px;
+            display: flex;
+            align-items: center;
+        }
+
+        .footer-logo-box img {
+            max-width: 100%;
+            max-height: 100%;
+            width: auto;
+            height: auto;
+            object-fit: contain;
+            display: block;
+        }
+
+        .social-dots {
+            display: flex;
+            gap: 12px;
+        }
+
+        .dot {
+            width: 13px;
+            height: 13px;
+            background-color: var(--beige);
+            border-radius: 50%;
+        }
+
+        .footer-text {
+            font-size: 0.9rem;
+            max-width: 300px;
+            text-align: right;
+            line-height: 1.5;
+            color: #FFFFFF;
+        }
+
+        /* =========================================
+           ADAPTACIÓN A TABLETS Y CELULARES
+           ========================================= */
+
+        @media (max-width: 900px) {
+            .services-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .middle-grid {
+                gap: 45px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            header {
+                padding: 12px 5%;
+                flex-wrap: wrap;
+            }
+
+            .menu-toggle {
+                display: block;
+            }
+
+            nav {
+                display: none;
+                width: 100%;
+                flex-direction: column;
+                align-items: center;
+                gap: 15px;
+                padding: 20px 0 10px;
+                border-top: 1px solid rgba(255, 255, 255, 0.15);
+                margin-top: 12px;
+            }
+
+            nav.active {
+                display: flex;
+            }
+
+            nav a {
+                font-size: 1.05rem;
+                padding: 5px 0;
+            }
+
+            .hero {
+                flex-direction: column;
+                text-align: center;
+                padding: 45px 22px;
+                gap: 28px;
+            }
+
+            .hero-left p {
+                margin-left: auto;
+                margin-right: auto;
+            }
+
+            .btn-service {
+                width: 100%;
+                max-width: 280px;
+            }
+
+            .hero-img {
+                width: 100%;
+                max-width: 100%;
+                height: 210px;
+            }
+
+            .services-section {
+                padding: 45px 20px;
+            }
+
+            .services-grid {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+
+            .middle-section {
+                padding: 45px 20px;
+            }
+
+            .middle-grid {
+                flex-direction: column;
+                align-items: center;
+                gap: 35px;
+            }
+
+            footer {
+                flex-direction: column;
+                text-align: center;
+                padding: 32px 20px;
+                gap: 22px;
+            }
+
+            .footer-logo-box {
+                justify-content: center;
+            }
+
+            .footer-text {
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- ENCABEZADO -->
+    <header>
+        <div class="logo-box">
+            <a href="index.html">
+                <img src="img/MindTRadelogo-04.png" alt="Logo mindtradeSV">
+            </a>
+        </div>
+
+        <button class="menu-toggle" id="menu-toggle" aria-label="Abrir menú de navegación" aria-expanded="false">
+            ☰
+        </button>
+
+        <nav id="main-nav">
+            <a href="index.html">Inicio</a>
+            <a href="nosotros.html">Nosotros</a>
+            <a href="talleres.html">Talleres</a>
+            <a href="asesorias.html">Asesorías</a>
+            <a href="contacto.html">Contacto</a>
+        </nav>
+    </header>
+
+    <!-- PORTADA PRINCIPAL -->
+    <section class="hero">
+        <div class="hero-left">
+            <h1>Asesorías personalizadas</h1>
+
+            <p>
+                Recibe orientación especializada para desarrollar
+                tus habilidades financieras, fortalecer tus
+                conocimientos y tomar decisiones estratégicas
+                en el mundo del trading.
+            </p>
+
+            <a href="contacto.html" class="btn-service">
+                Solicitar asesoría
+            </a>
+        </div>
+
+        <div class="hero-img">
+            <img src="img/18.jpg" alt="Asesoría financiera personalizada">
+        </div>
+    </section>
+
+    <!-- MODALIDADES DE ACOMPAÑAMIENTO -->
+    <section class="services-section">
+        <h2>Modalidades de acompañamiento</h2>
+
+        <div class="services-grid">
+            <div class="service-card">
+                <div class="circle-icon">
+                    <img src="img/19.jpg" alt="Asesoría individual">
+                </div>
+
+                <h4>Asesoría individual</h4>
+
+                <p>
+                    Atención personalizada para resolver dudas
+                    y fortalecer tus conocimientos financieros
+                    de acuerdo con tus objetivos.
+                </p>
+            </div>
+
+            <div class="service-card">
+                <div class="circle-icon">
+                    <img src="img/20.jpg" alt="Mentoría financiera">
+                </div>
+
+                <h4>Mentoría financiera</h4>
+
+                <p>
+                    Acompañamiento para comprender el mercado,
+                    desarrollar estrategias y mejorar
+                    tus habilidades de análisis.
+                </p>
+            </div>
+
+            <div class="service-card">
+                <div class="circle-icon">
+                    <img src="img/21.jpg" alt="Orientación estratégica">
+                </div>
+
+                <h4>Orientación estratégica</h4>
+
+                <p>
+                    Aprende sobre gestión del riesgo,
+                    planificación y toma de decisiones
+                    en tus operaciones.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- BENEFICIOS -->
+    <section class="middle-section">
+        <h3>¿Por qué elegirnos?</h3>
+
+        <div class="middle-grid">
+            <div class="middle-item">
+                <div class="circle-icon">
+                    <img src="img/22.jpg" alt="Atención personalizada">
+                </div>
+
+                <p>
+                    Atención enfocada en tus necesidades
+                    y objetivos de aprendizaje.
+                </p>
+            </div>
+
+            <div class="middle-item">
+                <div class="circle-icon">
+                    <img src="img/23.jpg" alt="Aprendizaje práctico">
+                </div>
+
+                <p>
+                    Conocimientos prácticos para fortalecer
+                    tu formación y criterio financiero.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- PIE DE PAGINA -->
+    <footer>
+        <div class="footer-logo-box">
+            <img src="img/logo.jpg" alt="Logotipo mindtradeSV">
+        </div>
+
+        <div class="social-dots">
+            <div class="dot"></div>
+            <div class="dot"></div>
+            <div class="dot"></div>
+            <div class="dot"></div>
+        </div>
+
+        <div class="footer-text">
+            mindtradeSV | Gestiona tu mente,
+            haz crecer tu capital.
+        </div>
+    </footer>
+
+    <!-- SCRIPT PARA EL MENÚ MÓVIL -->
+    <script>
+        const menuToggle = document.getElementById('menu-toggle');
+        const mainNav = document.getElementById('main-nav');
+
+        menuToggle.addEventListener('click', () => {
+            const isOpen = mainNav.classList.toggle('active');
+            menuToggle.textContent = isOpen ? '✕' : '☰';
+            menuToggle.setAttribute('aria-expanded', isOpen);
+        });
+    </script>
+
+</body>
+</html>

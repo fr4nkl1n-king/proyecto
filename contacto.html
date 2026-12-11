@@ -1,0 +1,547 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contacto - mindtradeSV</title>
+
+    <style>
+        /* REINICIO DE ESTILOS */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        :root {
+            --gris: #54565A;
+            --beige: #C4A484;
+            --rosa: #E6C2BF;
+            --malva: #BE9E97;
+            --fondo: #F8F5F2;
+            --texto: #292929;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background-color: var(--fondo);
+            color: var(--texto);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* ENCABEZADO */
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 6%;
+            background-color: var(--gris);
+            border-bottom: 2px solid var(--beige);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .logo-box {
+            width: 120px;
+            height: 48px;
+            display: flex;
+            align-items: center;
+        }
+
+        .logo-box a {
+            display: flex;
+            align-items: center;
+            width: 100%;
+            height: 100%;
+        }
+
+        .logo-box img {
+            max-width: 100%;
+            max-height: 100%;
+            width: auto;
+            height: auto;
+            object-fit: contain;
+            display: block;
+        }
+
+        nav {
+            display: flex;
+            align-items: center;
+            gap: 22px;
+            font-size: 0.95rem;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: #FFFFFF;
+            font-weight: 500;
+            transition: color 0.3s ease;
+        }
+
+        nav a:hover {
+            color: var(--beige);
+        }
+
+        .menu-toggle {
+            display: none;
+            background: none;
+            border: none;
+            color: #FFFFFF;
+            font-size: 1.8rem;
+            cursor: pointer;
+            padding: 5px;
+            line-height: 1;
+        }
+
+        /* PORTADA DE CONTACTO */
+        .contact-hero {
+            text-align: center;
+            padding: 55px 24px 45px;
+            background-color: var(--beige);
+            border-bottom: 1px solid var(--malva);
+        }
+
+        .contact-hero h1 {
+            font-family: Georgia, serif;
+            font-size: clamp(2rem, 4vw, 2.8rem);
+            font-weight: normal;
+            margin-bottom: 14px;
+            line-height: 1.2;
+            color: var(--texto);
+        }
+
+        .contact-hero p {
+            font-size: 1rem;
+            color: #2f2f2f;
+            max-width: 650px;
+            margin: 0 auto;
+            line-height: 1.65;
+        }
+
+        /* FORMULARIO E INFORMACION */
+        .contact-container {
+            display: flex;
+            justify-content: space-between;
+            padding: 45px 6%;
+            max-width: 1150px;
+            margin: 0 auto;
+            gap: 30px;
+        }
+
+        .form-box,
+        .info-box {
+            background-color: var(--rosa);
+            padding: 32px 28px;
+            border-radius: 14px;
+            border-top: 5px solid var(--malva);
+            flex: 1;
+        }
+
+        .form-box h3,
+        .info-box h3 {
+            font-family: Georgia, serif;
+            font-size: 1.5rem;
+            font-weight: normal;
+            margin-bottom: 12px;
+            color: var(--gris);
+        }
+
+        .form-box > p,
+        .info-box > p {
+            font-size: 0.95rem;
+            color: #393939;
+            margin-bottom: 22px;
+            line-height: 1.6;
+        }
+
+        /* CAMPOS DEL FORMULARIO */
+        input,
+        textarea {
+            width: 100%;
+            padding: 13px 15px;
+            margin-bottom: 15px;
+            border: 1px solid var(--malva);
+            border-radius: 8px;
+            background-color: #FFFFFF;
+            color: var(--texto);
+            font-family: Arial, sans-serif;
+            font-size: 0.95rem;
+            outline: none;
+            transition: border-color 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        input::placeholder,
+        textarea::placeholder {
+            color: #777;
+        }
+
+        input:focus,
+        textarea:focus {
+            border-color: var(--gris);
+            box-shadow: 0 0 0 3px rgba(84, 86, 90, 0.14);
+        }
+
+        textarea {
+            resize: vertical;
+            min-height: 120px;
+        }
+
+        .submit-btn {
+            background-color: var(--gris);
+            color: #FFFFFF;
+            padding: 14px 24px;
+            border: none;
+            border-radius: 25px;
+            cursor: pointer;
+            font-size: 0.95rem;
+            font-weight: bold;
+            width: 100%;
+            transition: background-color 0.3s ease, color 0.3s ease, transform 0.2s ease;
+        }
+
+        .submit-btn:hover {
+            background-color: var(--beige);
+            color: var(--texto);
+            transform: translateY(-1px);
+        }
+
+        /* INFORMACION DE CONTACTO */
+        .info-item {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            margin-bottom: 24px;
+            font-size: 0.95rem;
+            line-height: 1.55;
+            color: #2f2f2f;
+            word-break: break-word;
+        }
+
+        .info-item:last-child {
+            margin-bottom: 0;
+        }
+
+        .info-icon {
+            width: 50px;
+            height: 50px;
+            background-color: var(--gris);
+            border-radius: 50%;
+            flex-shrink: 0;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .info-icon img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        /* UBICACION */
+        .location-section {
+            padding: 0 6% 50px;
+            max-width: 1150px;
+            margin: 0 auto;
+        }
+
+        .location-section h3 {
+            font-family: Georgia, serif;
+            font-size: clamp(1.45rem, 2.5vw, 1.8rem);
+            font-weight: normal;
+            margin-bottom: 20px;
+            text-align: center;
+            color: var(--gris);
+        }
+
+        .location-map {
+            width: 100%;
+            height: 240px;
+            background-color: var(--rosa);
+            border: 2px solid var(--beige);
+            border-radius: 14px;
+            overflow: hidden;
+        }
+
+        .location-map img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        /* PIE DE PAGINA */
+        footer {
+            background-color: var(--gris);
+            padding: 28px 6%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-top: 2px solid var(--beige);
+            gap: 20px;
+        }
+
+        .footer-logo {
+            width: 110px;
+            height: 44px;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+        }
+
+        .footer-logo img {
+            max-width: 100%;
+            max-height: 100%;
+            width: auto;
+            height: auto;
+            object-fit: contain;
+            display: block;
+        }
+
+        .social-dots {
+            display: flex;
+            gap: 12px;
+        }
+
+        .dot {
+            width: 13px;
+            height: 13px;
+            background-color: var(--beige);
+            border-radius: 50%;
+        }
+
+        .footer-text {
+            font-size: 0.9rem;
+            color: #FFFFFF;
+            max-width: 280px;
+            text-align: right;
+            line-height: 1.5;
+        }
+
+        /* =========================================
+           ADAPTACIÓN A CELULARES Y TABLETS
+           ========================================= */
+
+        @media (max-width: 768px) {
+            header {
+                padding: 12px 5%;
+                flex-wrap: wrap;
+            }
+
+            .menu-toggle {
+                display: block;
+            }
+
+            nav {
+                display: none;
+                width: 100%;
+                flex-direction: column;
+                align-items: center;
+                gap: 15px;
+                padding: 20px 0 10px;
+                border-top: 1px solid rgba(255, 255, 255, 0.15);
+                margin-top: 12px;
+            }
+
+            nav.active {
+                display: flex;
+            }
+
+            nav a {
+                font-size: 1.05rem;
+                padding: 5px 0;
+            }
+
+            .contact-hero {
+                padding: 40px 20px 32px;
+            }
+
+            .contact-container {
+                flex-direction: column;
+                padding: 28px 20px;
+                gap: 24px;
+            }
+
+            .form-box,
+            .info-box {
+                width: 100%;
+                padding: 25px 20px;
+            }
+
+            .location-section {
+                padding: 0 20px 36px;
+            }
+
+            .location-map {
+                height: 190px;
+            }
+
+            footer {
+                flex-direction: column;
+                text-align: center;
+                padding: 32px 20px;
+                gap: 22px;
+            }
+
+            .footer-logo {
+                justify-content: center;
+            }
+
+            .footer-text {
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- ENCABEZADO -->
+    <header>
+        <div class="logo-box">
+            <a href="index.html">
+                <img src="img/MindTRadelogo-04.png" alt="Logo mindtradeSV">
+            </a>
+        </div>
+
+        <button class="menu-toggle" id="menu-toggle" aria-label="Abrir menú de navegación" aria-expanded="false">
+            ☰
+        </button>
+
+        <nav id="main-nav">
+            <a href="index.html">Inicio</a>
+            <a href="nosotros.html">Nosotros</a>
+            <a href="talleres.html">Talleres</a>
+            <a href="asesorias.html">Asesorías</a>
+            <a href="contacto.html">Contacto</a>
+        </nav>
+    </header>
+
+    <!-- PORTADA -->
+    <div class="contact-hero">
+        <h1>Conectemos contigo</h1>
+
+        <p>
+            Estamos aquí para ayudarte a dar el siguiente paso
+            en tu formación financiera. Escríbenos y conoce
+            cómo podemos acompañarte en tu crecimiento.
+        </p>
+    </div>
+
+    <!-- FORMULARIO E INFORMACION -->
+    <main class="contact-container">
+        <section class="form-box">
+            <h3>Envíanos un mensaje</h3>
+
+            <p>
+                Completa el siguiente formulario y nos pondremos
+                en contacto contigo para brindarte más información
+                sobre nuestros servicios.
+            </p>
+
+            <form action="#" method="post">
+                <input type="text"
+                       name="nombre"
+                       placeholder="Nombre completo"
+                       required>
+
+                <input type="email"
+                       name="correo"
+                       placeholder="Correo electrónico"
+                       required>
+
+                <input type="text"
+                       name="asunto"
+                       placeholder="Asunto o motivo">
+
+                <textarea name="mensaje"
+                          rows="5"
+                          placeholder="Escribe tu mensaje aquí..."
+                          required></textarea>
+
+                <button type="submit" class="submit-btn">
+                    Enviar mensaje
+                </button>
+            </form>
+        </section>
+
+        <section class="info-box">
+            <h3>Información de contacto</h3>
+
+            <p>
+                Conoce nuestros canales de comunicación.
+                Será un gusto atender tus consultas.
+            </p>
+
+            <div class="info-item">
+                <div class="info-icon">
+                    <img src="img/27.jpg" alt="Ubicación">
+                </div>
+
+                <p>
+                    Paseo Escalón, N° 4512, Colonia Escalón, San Salvador, El Salvador
+                </p>
+            </div>
+
+            <div class="info-item">
+                <div class="info-icon">
+                    <img src="img/28.jpg" alt="Contacto">
+                </div>
+
+                <p>
+                    Correo electrónico: info@mindtradeSV.com
+                </p>
+            </div>
+        </section>
+    </main>
+
+    <!-- UBICACION -->
+    <div class="location-section">
+        <h3>Nuestra ubicación</h3>
+
+        <div class="location-map">
+            <img src="img/29.jpeg" alt="Mapa de ubicación de mindtradeSV">
+        </div>
+    </div>
+
+    <!-- PIE DE PAGINA -->
+    <footer>
+        <div class="footer-logo">
+            <img src="img/logo.jpg" alt="Logotipo mindtradeSV">
+        </div>
+
+        <div class="social-dots">
+            <div class="dot"></div>
+            <div class="dot"></div>
+            <div class="dot"></div>
+            <div class="dot"></div>
+        </div>
+
+        <div class="footer-text">
+            mindtradeSV | Gestiona tu mente,
+            haz crecer tu capital.
+        </div>
+    </footer>
+
+    <!-- SCRIPT PARA EL MENÚ MÓVIL -->
+    <script>
+        const menuToggle = document.getElementById('menu-toggle');
+        const mainNav = document.getElementById('main-nav');
+
+        menuToggle.addEventListener('click', () => {
+            const isOpen = mainNav.classList.toggle('active');
+            menuToggle.textContent = isOpen ? '✕' : '☰';
+            menuToggle.setAttribute('aria-expanded', isOpen);
+        });
+    </script>
+
+</body>
+</html>

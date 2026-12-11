@@ -1,0 +1,494 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nosotros - mindtradeSV</title>
+
+    <style>
+        /* REINICIO DE ESTILOS */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #F8F5F2;
+            color: #292929;
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* ENCABEZADO */
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 6%;
+            background-color: #54565A;
+            border-bottom: 3px solid #C4A484;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .logo-container {
+            display: flex;
+            align-items: center;
+            height: 44px;
+        }
+
+        .logo-container a {
+            display: flex;
+            align-items: center;
+            height: 100%;
+        }
+
+        .logo-container img {
+            max-height: 100%;
+            width: auto;
+            object-fit: contain;
+            display: block;
+        }
+
+        nav {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            font-size: 0.95rem;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: #F8F5F2;
+            font-weight: 500;
+            transition: color 0.3s ease;
+        }
+
+        nav a:hover {
+            color: #E6C2BF;
+        }
+
+        .menu-toggle {
+            display: none;
+            background: none;
+            border: none;
+            color: #F8F5F2;
+            font-size: 1.8rem;
+            cursor: pointer;
+            padding: 5px;
+            line-height: 1;
+        }
+
+        /* SECCIÓN PRINCIPAL */
+        .hero {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 40px;
+            padding: 60px 8%;
+            background-color: #C4A484;
+        }
+
+        .hero-left {
+            flex: 1;
+        }
+
+        .hero-left h1 {
+            font-family: Georgia, serif;
+            font-size: clamp(2rem, 3.8vw, 2.7rem);
+            font-weight: normal;
+            color: #292929;
+            margin-bottom: 18px;
+            line-height: 1.2;
+        }
+
+        .hero-left p {
+            max-width: 520px;
+            font-size: 1rem;
+            line-height: 1.7;
+            margin-bottom: 24px;
+            color: #2f2f2f;
+        }
+
+        .hero-box {
+            display: inline-block;
+            padding: 12px 22px;
+            background-color: #54565A;
+            color: #F8F5F2;
+            border-radius: 6px;
+            font-size: 0.92rem;
+            font-weight: bold;
+        }
+
+        .photo-team {
+            flex: 1;
+            display: flex;
+            justify-content: flex-end;
+        }
+
+        .photo-team img {
+            width: 100%;
+            max-width: 440px;
+            height: 260px;
+            object-fit: cover;
+            border-radius: 12px;
+            border: 4px solid #F8F5F2;
+            box-shadow: 0 6px 16px rgba(0, 0, 0, 0.15);
+            display: block;
+        }
+
+        /* MISIÓN, VISIÓN Y VALORES */
+        .values-section {
+            padding: 60px 6%;
+        }
+
+        .section-title {
+            text-align: center;
+            font-family: Georgia, serif;
+            font-size: clamp(1.7rem, 3vw, 2.1rem);
+            font-weight: normal;
+            color: #54565A;
+            margin-bottom: 38px;
+        }
+
+        .values-container {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 25px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .value-card {
+            padding: 35px 24px;
+            text-align: center;
+            border-radius: 14px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.07);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .value-card:nth-child(1) {
+            background-color: #E6C2BF;
+        }
+
+        .value-card:nth-child(2) {
+            background-color: #C4A484;
+        }
+
+        .value-card:nth-child(3) {
+            background-color: #BE9E97;
+        }
+
+        .value-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 8px 18px rgba(0, 0, 0, 0.12);
+        }
+
+        .value-card img {
+            width: 72px;
+            height: 72px;
+            object-fit: cover;
+            margin: 0 auto 18px;
+            display: block;
+            border-radius: 50%;
+            border: 2px solid rgba(255, 255, 255, 0.7);
+        }
+
+        .value-card h3 {
+            font-family: Georgia, serif;
+            font-size: 1.35rem;
+            font-weight: normal;
+            margin-bottom: 13px;
+            color: #292929;
+        }
+
+        .value-card p {
+            font-size: 0.95rem;
+            color: #2f2f2f;
+            line-height: 1.7;
+        }
+
+        /* METODOLOGÍA */
+        .methodology-section {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 40px;
+            padding: 60px 8%;
+            background-color: #54565A;
+            color: #F8F5F2;
+        }
+
+        .methodology-text {
+            flex: 1;
+        }
+
+        .methodology-section h2 {
+            font-family: Georgia, serif;
+            font-size: clamp(1.7rem, 3vw, 2.1rem);
+            font-weight: normal;
+            color: #E6C2BF;
+            margin-bottom: 18px;
+            line-height: 1.25;
+        }
+
+        .methodology-section p {
+            font-size: 0.98rem;
+            line-height: 1.8;
+            color: #F8F5F2;
+            max-width: 540px;
+        }
+
+        .photo-methodology {
+            flex: 1;
+            display: flex;
+            justify-content: flex-end;
+        }
+
+        .photo-methodology img {
+            width: 100%;
+            max-width: 440px;
+            height: 240px;
+            object-fit: cover;
+            border-radius: 12px;
+            border: 3px solid #C4A484;
+            display: block;
+        }
+
+        /* CIERRE */
+        .footer-banner {
+            padding: 32px 20px;
+            text-align: center;
+            background-color: #BE9E97;
+            color: #292929;
+            font-family: Georgia, serif;
+            font-size: clamp(1rem, 2.2vw, 1.2rem);
+            font-weight: bold;
+            line-height: 1.5;
+        }
+
+        /* =========================================
+           ADAPTACIÓN A TABLETS Y CELULARES
+           ========================================= */
+
+        @media (max-width: 900px) {
+            .values-container {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 768px) {
+            header {
+                padding: 12px 5%;
+                flex-wrap: wrap;
+            }
+
+            .menu-toggle {
+                display: block;
+            }
+
+            nav {
+                display: none;
+                width: 100%;
+                flex-direction: column;
+                align-items: center;
+                gap: 15px;
+                padding: 20px 0 10px;
+                border-top: 1px solid rgba(248, 245, 242, 0.16);
+                margin-top: 12px;
+            }
+
+            nav.active {
+                display: flex;
+            }
+
+            nav a {
+                font-size: 1.05rem;
+                padding: 5px 0;
+            }
+
+            .hero,
+            .methodology-section {
+                flex-direction: column;
+                text-align: center;
+                padding: 45px 22px;
+                gap: 28px;
+            }
+
+            .hero-left p,
+            .methodology-section p {
+                margin-left: auto;
+                margin-right: auto;
+            }
+
+            .hero-box {
+                width: 100%;
+                max-width: 340px;
+            }
+
+            .photo-team,
+            .photo-methodology {
+                justify-content: center;
+                width: 100%;
+            }
+
+            .photo-team img,
+            .photo-methodology img {
+                max-width: 100%;
+                height: 210px;
+            }
+
+            .values-section {
+                padding: 45px 20px;
+            }
+
+            .values-container {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+
+            .value-card {
+                padding: 30px 20px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- ENCABEZADO -->
+    <header>
+        <div class="logo-container">
+            <a href="index.html">
+                <img src="img/MindTRadelogo-04.png" alt="Logo mindtradeSV">
+            </a>
+        </div>
+
+        <button class="menu-toggle" id="menu-toggle" aria-label="Abrir menú de navegación" aria-expanded="false">
+            ☰
+        </button>
+
+        <nav id="main-nav">
+            <a href="index.html">Inicio</a>
+            <a href="nosotros.html">Nosotros</a>
+            <a href="talleres.html">Talleres</a>
+            <a href="asesorias.html">Asesorías</a>
+            <a href="contacto.html">Contacto</a>
+        </nav>
+    </header>
+
+    <!-- PORTADA -->
+    <section class="hero">
+        <div class="hero-left">
+            <h1>Conoce a mindtradeSV</h1>
+
+            <p>
+                Somos una iniciativa enfocada en la educación financiera
+                y el desarrollo de habilidades para comprender el mundo
+                de las inversiones. Buscamos acercar el conocimiento
+                financiero a más personas mediante experiencias de
+                aprendizaje accesibles y prácticas.
+            </p>
+
+            <div class="hero-box">
+                Educación, estrategia y crecimiento financiero
+            </div>
+        </div>
+
+        <div class="photo-team">
+            <img src="img/11.jpg" alt="Equipo de mindtradeSV">
+        </div>
+    </section>
+
+    <!-- MISIÓN, VISIÓN Y VALORES -->
+    <section class="values-section">
+        <h2 class="section-title">Lo que nos define</h2>
+
+        <div class="values-container">
+            <div class="value-card">
+                <img src="img/12.jpg" alt="Misión">
+
+                <h3>Misión</h3>
+
+                <p>
+                    Brindar educación financiera y formación en inversiones
+                    mediante herramientas prácticas y asesorías que permitan
+                    desarrollar conocimientos, tomar decisiones informadas
+                    y gestionar el capital con responsabilidad.
+                </p>
+            </div>
+
+            <div class="value-card">
+                <img src="img/13.jpg" alt="Visión">
+
+                <h3>Visión</h3>
+
+                <p>
+                    Convertirnos en una iniciativa de referencia en educación
+                    financiera, promoviendo una comunidad preparada para
+                    comprender las oportunidades del mercado y construir
+                    un futuro financiero más consciente.
+                </p>
+            </div>
+
+            <div class="value-card">
+                <img src="img/14.jpg" alt="Valores">
+
+                <h3>Valores</h3>
+
+                <p>
+                    Nos guiamos por la responsabilidad, transparencia,
+                    compromiso, disciplina y aprendizaje continuo,
+                    fomentando una cultura de inversión consciente
+                    y decisiones financieras fundamentadas.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- METODOLOGÍA -->
+    <section class="methodology-section">
+        <div class="methodology-text">
+            <h2>Nuestra metodología de enseñanza</h2>
+
+            <p>
+                En mindtradeSV creemos que aprender sobre finanzas requiere
+                más que teoría. Por eso, combinamos conocimientos,
+                actividades prácticas y acompañamiento para facilitar
+                la comprensión de los conceptos financieros.
+                Nuestro enfoque promueve el aprendizaje progresivo,
+                el análisis y la toma de decisiones responsables.
+            </p>
+        </div>
+
+        <div class="photo-methodology">
+            <img src="img/15.jpg" alt="Metodología de enseñanza de mindtradeSV">
+        </div>
+    </section>
+
+    <!-- CIERRE -->
+    <div class="footer-banner">
+        Aprende, analiza y construye tu futuro financiero con responsabilidad.
+    </div>
+
+    <!-- SCRIPT PARA EL MENÚ MÓVIL -->
+    <script>
+        const menuToggle = document.getElementById('menu-toggle');
+        const mainNav = document.getElementById('main-nav');
+
+        menuToggle.addEventListener('click', () => {
+            const isOpen = mainNav.classList.toggle('active');
+            menuToggle.textContent = isOpen ? '✕' : '☰';
+            menuToggle.setAttribute('aria-expanded', isOpen);
+        });
+    </script>
+
+</body>
+</html>
